@@ -281,7 +281,7 @@ def _data_root_source() -> str:
 def test_the_data_parameter_cannot_point_off_origin(hostile):
     """Run the real guard, in a real URL parser, against a real bypass."""
     script = f"""
-    const PAGE = "https://pragyaangaur.github.io/Beamline/challenge.html";
+    const PAGE = "https://pragyaangaur.github.io/beamline/challenge.html";
     const location = {{ href: PAGE, origin: new URL(PAGE).origin,
                        search: "?data=" + encodeURIComponent({json.dumps(hostile)}) }};
     const console = {{ warn() {{}} }};
@@ -294,14 +294,14 @@ def test_the_data_parameter_cannot_point_off_origin(hostile):
 
 
 @pytest.mark.parametrize("benign,expect_suffix", [
-    ("./beacon", "/Beamline/beacon"),
-    ("beacon", "/Beamline/beacon"),
+    ("./beacon", "/beamline/beacon"),
+    ("beacon", "/beamline/beacon"),
     ("../other/beacon", "/other/beacon"),
 ])
 def test_a_same_origin_data_path_still_works(benign, expect_suffix):
     """The guard must not cost the development convenience it is guarding."""
     script = f"""
-    const PAGE = "https://pragyaangaur.github.io/Beamline/challenge.html";
+    const PAGE = "https://pragyaangaur.github.io/beamline/challenge.html";
     const location = {{ href: PAGE, origin: new URL(PAGE).origin,
                        search: "?data=" + encodeURIComponent({json.dumps(benign)}) }};
     const console = {{ warn() {{}} }};
@@ -354,7 +354,7 @@ def test_a_hostile_scoreboard_row_renders_as_text():
                "round": "<img src=x onerror=alert(1)>", "predicted": "ab" * 64,
                "prefix_bits": "<svg onload=alert(1)>", "correct": False}
     script = f"""
-    const REPO = "pragyaangaur/Beamline";
+    const REPO = "pragyaangaur/beamline";
     function escapeHtml(s){{
       return String(s).replace(/[&<>"']/g,
         c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
@@ -382,7 +382,7 @@ def test_a_row_with_a_real_issue_number_still_links():
     good = {"handle": "bob", "issue": 42, "round": 7, "predicted": "cd" * 64,
             "prefix_bits": 3, "correct": True}
     script = f"""
-    const REPO = "pragyaangaur/Beamline";
+    const REPO = "pragyaangaur/beamline";
     function escapeHtml(s){{
       return String(s).replace(/[&<>"']/g,
         c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
@@ -392,6 +392,6 @@ def test_a_row_with_a_real_issue_number_still_links():
     process.stdout.write(rows.join(""));
     """
     html = _run_node(script)
-    assert 'href="https://github.com/pragyaangaur/Beamline/issues/42"' in html
+    assert 'href="https://github.com/pragyaangaur/beamline/issues/42"' in html
     assert ">bob</a>" in html
     assert "MATCH" in html
